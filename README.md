@@ -20,6 +20,16 @@ micromamba create -f environment.yml
 micromamba activate flowyenv
 ```
 
+## Installation of dependencies with [pixi](https://pixi.sh)
+
+The build needs OpenMP and libhwy.
+`pixi.toml` and `pixi.lock` pin them with the other dependencies.
+
+```bash
+pixi install
+pixi shell
+```
+
 ## Compilation and Installation
 
 We use `meson` to compile and build `flowy`.
@@ -35,6 +45,14 @@ To install `flowy` to your `conda` environment, run the following:
 meson setup build --prefix $CONDA_PREFIX
 meson install -C build
 ```
+
+## Ensembles
+
+Set `n_runs` in the input TOML to run several independent simulations.
+Each run uses `rng_seed + i` and writes its output to `ens_i` under the output folder.
+The runs go in parallel under OpenMP, and `OMP_NUM_THREADS` sets the thread count.
+The mean of the thickness maps is written to `ensemble_mean`.
+The default, `n_runs = 1`, is a single run.
 
 ## Benchmark
 Both codes were run on the examples and the runtime was averaged over 10 runs. Flowy is about __100 times faster__ on the Kilauea example and about __50 times faster__ on the Mt. Etna example.
